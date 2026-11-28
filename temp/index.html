@@ -189,5 +189,19 @@ v.addEventListener('pause', () => { playButton.hidden = false; });
 v.addEventListener('error', () => { statusText.textContent = 'The video could not start here. Use “Open video directly” below the player.'; });
 v.addEventListener('playing', () => { statusText.textContent = ''; });
 }
-</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-01'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-d0b476b3.mp4"></video>';}</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-02'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-f4658226.mp4"></video>';}</script></body>
+</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-01'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-d0b476b3.mp4"></video>';}</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-02'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-f4658226.mp4"></video>';}</script><script>
+(() => {
+ const params = new URLSearchParams(location.search);
+ if (params.has('review') || (params.has('v') && params.get('v') !== 'e6-review43')) return;
+ document.title = 'Zemlya’s Song · Review 43';
+ document.querySelector('main').innerHTML = '<p class="label">Sophia’s Embrace · Film review</p><h1>Zemlya’s Song</h1><p>Revised cut 43 · 1080p · 3:53</p><video controls playsinline webkit-playsinline preload="metadata" aria-label="Zemlya revised cut 43"></video><p><button id="phone-play" style="padding:.65rem 1rem;font:inherit">Play preview</button></p><p><button data-sec="135" style="padding:.5rem;font:inherit">Changes from 2:15</button> <button data-sec="185" style="padding:.5rem;font:inherit">Confrontation from 3:05</button></p><p>This review stops at 3:53, before the final shot we still need to choose.</p><p><a id="phone-direct" target="_blank" rel="noopener">Open video directly</a></p><p id="phone-message" role="status"></p>';
+ const v=document.querySelector('main video'), message=document.querySelector('#phone-message');
+ v.src="https://retailer-scientists-affected-confidential.trycloudflare.com/FfmEMpuaySWgijKPGJxXRShP/zemlya-review43.mp4"; document.querySelector('#phone-direct').href=v.src;
+ function play(){v.play().catch(()=>{message.textContent='Tap the video’s play button, or use Open video directly.';});}
+ document.querySelector('#phone-play').onclick=play;
+ document.querySelectorAll('[data-sec]').forEach(button=>button.onclick=()=>{const t=Number(button.dataset.sec);if(v.readyState>=1){v.currentTime=t;play();}else{v.addEventListener('loadedmetadata',()=>{v.currentTime=t;play();},{once:true});play();}});
+ v.addEventListener('playing',()=>message.textContent='');
+ v.addEventListener('error',()=>message.textContent='Use Open video directly if this player cannot start.');
+})();
+</script></body>
 </html>
