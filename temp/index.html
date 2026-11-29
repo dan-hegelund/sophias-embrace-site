@@ -188,5 +188,22 @@ v.addEventListener('pause', () => { playButton.hidden = false; });
 v.addEventListener('error', () => { statusText.textContent = 'The video could not start here. Use “Open video directly” below the player.'; });
 v.addEventListener('playing', () => { statusText.textContent = ''; });
 }
-</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-01'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-d0b476b3.mp4"></video>';}</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-02'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-f4658226.mp4"></video>';}</script></body>
+</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-01'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-d0b476b3.mp4"></video>';}</script><script>if(new URLSearchParams(location.search).get('v')==='t04-voronov-02'){document.title='How to Keep a Character Recognizable';document.querySelector('main').innerHTML='<h1>How to Keep a Character Recognizable</h1><video controls playsinline preload="metadata" src="https://github.com/dan-hegelund/sophias-embrace-site/releases/download/temporary-review/tutorial-four-voronov-f4658226.mp4"></video>';}</script><script>
+{
+const params=new URLSearchParams(location.search);
+const version=params.get('v');
+if((!version&&!params.get('review'))||version==='e6-review64-phone'||version==='e6-ending64-phone'){
+const excerpt=version==='e6-ending64-phone';
+const media=excerpt?"https://greetings-proteins-rolling-violin.trycloudflare.com/mcbnP6_jU6KC8Tsh0gYXBC0Lq4FHxI_B/zemlya-ending64.mp4":"https://greetings-proteins-rolling-violin.trycloudflare.com/mcbnP6_jU6KC8Tsh0gYXBC0Lq4FHxI_B/zemlya-review64.mp4";
+document.title='Zemlya’s Song · Revised closing walk';
+document.querySelector('main').innerHTML='<p class="label">Sophia’s Embrace · S01E06 · Film review</p><h1>Zemlya’s Song</h1><video id="e6-player" controls playsinline webkit-playsinline preload="metadata" aria-label="Zemlya revision64"></video><button id="e6-play" style="margin-top:.8rem;padding:.6rem 1rem;font:inherit">Play video</button><p>'+(excerpt?'Closing passage in context · 35 seconds':'Full film · 3:57')+' · Revised closing walk</p><p><a id="e6-direct">Open video directly</a></p><p id="e6-message" role="status"></p>';
+const player=document.querySelector('#e6-player');player.src=media;
+document.querySelector('#e6-direct').href=media;
+const play=document.querySelector('#e6-play');
+play.onclick=()=>player.play().catch(()=>document.querySelector('#e6-message').textContent='Use Open video directly below the player.');
+player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('#e6-message').textContent='';});
+player.addEventListener('pause',()=>play.hidden=false);
+}
+}
+</script></body>
 </html>
