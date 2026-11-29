@@ -232,5 +232,14 @@ document.querySelector('main').innerHTML='<p class="label">Sophia’s Embrace ·
 const player=document.querySelector('#e6-player67');player.src=media;document.querySelector('#e6-direct67').href=media;
 const play=document.querySelector('#e6-play67');play.onclick=()=>player.play().catch(()=>document.querySelector('#e6-message67').textContent='Use Open video directly below the player.');
 player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('#e6-message67').textContent='';});player.addEventListener('pause',()=>play.hidden=false);
+}}</script><script>{
+const p=new URLSearchParams(location.search),v=p.get('v');
+if((!v&&!p.get('review'))||v==='e6-review68-phone'||v==='e6-ending68-phone'){
+const excerpt=v==='e6-ending68-phone',media=excerpt?"https://greetings-proteins-rolling-violin.trycloudflare.com/mcbnP6_jU6KC8Tsh0gYXBC0Lq4FHxI_B/zemlya-ending68.mp4":"https://greetings-proteins-rolling-violin.trycloudflare.com/mcbnP6_jU6KC8Tsh0gYXBC0Lq4FHxI_B/zemlya-review68.mp4";
+document.title='Zemlya’s Song · Golden signature ending';
+document.querySelector('main').innerHTML='<p class="label">Sophia’s Embrace · S01E06 · Film review</p><h1>Zemlya’s Song</h1><video id="e6-player68" controls playsinline webkit-playsinline preload="metadata" aria-label="Zemlya revision68"></video><button id="e6-play68" style="margin-top:.8rem;padding:.6rem 1rem;font:inherit">Play video</button><p>'+(excerpt?'Closing passage in context · 35 seconds':'Full film · 3:57')+' · Golden cursive and pen sound</p><p><a id="e6-direct68">Open video directly</a></p><p id="e6-message68" role="status"></p>';
+const player=document.querySelector('#e6-player68');player.src=media;document.querySelector('#e6-direct68').href=media;
+const play=document.querySelector('#e6-play68');play.onclick=()=>player.play().catch(()=>document.querySelector('#e6-message68').textContent='Use Open video directly below the player.');
+player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('#e6-message68').textContent='';});player.addEventListener('pause',()=>play.hidden=false);
 }}</script></body>
 </html>
