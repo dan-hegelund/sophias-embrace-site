@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mars · Four settlement visions</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#141719;color:#f4ece0}
+body{margin:0}main{width:min(100% - 24px,960px);margin:auto;padding:27px 0 36px}
+h1,h2{font:normal clamp(2rem,8vw,3.3rem)/1.08 Georgia,serif;margin:0}
+h2{font-size:clamp(1.4rem,5.7vw,2.05rem);scroll-margin-top:20px}
+p{margin:7px 0 16px;color:#c8c2b8}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav a{color:#efcca8;text-decoration:none;padding:3px 13px;border:1px solid #494340;border-radius:20px}
+article{padding:14px 12px 12px;background:#1e2224;border:1px solid #363735;border-radius:10px;margin:0 0 15px}
+.views{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+button{min-width:0;background:#262c2d;color:#efcca8;text-align:start;cursor:pointer;font:inherit;border:1px solid #3d4646;border-radius:7px;padding:0;overflow:hidden}
+a:focus-visible,button:focus-visible{outline:3px solid #ddb979}
+button img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+button span{display:block;padding:5px 9px;font-weight:650}
+@media(max-width:560px){.views{grid-template-columns:1fr}article{padding:13px 9px 9px}}
+dialog{background:#141719;color:inherit;max-width:min(900px,calc(100vw - 34px));max-height:calc(100dvh - 30px);border:1px solid #52605c;padding:8px;border-radius:9px}
+dialog::backdrop{background:#000c}
+dialog img{display:block;width:100%;max-height:calc(100dvh - 106px);object-fit:contain}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 1px}dialog button{padding:6px 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Four visions of Mars</h1>
+<p id="status" role="status">Opening the private review…</p>
+<nav id="jump" aria-label="Jump to a Mars concept"></nav>
+<div id="choices"></div>
+</main>
+<dialog id="preview"><img id="large" alt=""><form method="dialog"><strong id="label"></strong><button>Close</button></form></dialog>
+<script>
+(async()=>{
+  const status=document.querySelector('#status');
+  const bytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+  try{
+    const fragment=location.hash.slice(1);
+    if(!fragment)throw Error('Private review link required');
+    const key=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+    const parts=await Promise.all(["visions-01.bin", "visions-02.bin", "visions-03.bin", "visions-04.bin", "visions-05.bin", "visions-06.bin"].map(async file=>{
+      const response=await fetch(file+'?v=1');
+      if(!response.ok)throw Error('Review data unavailable');
+      return new Uint8Array(await response.arrayBuffer());
+    }));
+    const bundle=new Uint8Array(parts.reduce((total,part)=>total+part.length,0));
+    let offset=0;
+    for(const part of parts){bundle.set(part,offset);offset+=part.length;}
+    const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bundle.subarray(0,12)},key,bundle.subarray(12));
+    const art=JSON.parse(new TextDecoder().decode(clear));
+    const list=document.querySelector('#choices'), nav=document.querySelector('#jump');
+    const dialog=document.querySelector('#preview'), large=document.querySelector('#large'), label=document.querySelector('#label');
+    const studies=[
+      ['A','Glass capital','A single huge dome shelters civic terraces, a lake and a public lawn.'],
+      ['B','Canyon city','Homes and bridges follow the walls of a deep red canyon.'],
+      ['C','Shipyard colony','The settlement grew around the docks, with a small park inside the workers’ habitat.'],
+      ['D','Garden settlements','Low growing domes and neighborhoods are linked by enclosed walkways and rail.']
+    ];
+    for(const [letter,name,description] of studies){
+      const entry=document.createElement('article'), heading=document.createElement('h2'), summary=document.createElement('p'), views=document.createElement('div');
+      heading.id='option-'+letter;heading.textContent=letter+' · '+name;summary.textContent=description;views.className='views';
+      const jump=document.createElement('a');jump.href='#option-'+letter;jump.textContent=letter;
+      jump.addEventListener('click',e=>{e.preventDefault();heading.scrollIntoView({block:'start'})});
+      nav.append(jump);
+      for(const [id,kind] of [['out','Exterior'],['in','Life inside']]){
+        const imgURL=URL.createObjectURL(new Blob([bytes(art[letter+'-'+id])],{type:'image/webp'}));
+        const button=document.createElement('button'), im=document.createElement('img'), caption=document.createElement('span');
+        button.type='button';button.setAttribute('aria-label','Enlarge '+letter+' '+kind.toLowerCase());caption.textContent=kind;
+        im.src=imgURL;im.alt=name+' · '+kind;im.width=960;im.height=540;
+        button.append(im,caption);views.append(button);
+        button.addEventListener('click',()=>{large.src=imgURL;large.alt=im.alt;label.textContent=letter+' · '+name+' · '+kind;dialog.showModal()});
+      }
+      entry.append(heading,summary,views);list.append(entry);
+    }
+    status.textContent='Four settlements in the American Frontiers colony, each shown outside and inside. Tap a picture to enlarge it.';
+  }catch{status.textContent='Open the private Mars review link from your chat.'}
+})();
+</script>
+</body>
+</html>
