@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Alexander X · Platinum hair</title>
+<style>
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#101416;color:#f3eee6}
+body{margin:0}main{width:min(100% - 24px,720px);margin:auto;padding:24px 0 32px}
+h1{margin:0;font:normal clamp(2rem,9vw,3.5rem)/1.05 Georgia,serif}
+p{color:#b8c0bd;margin:8px 0 18px}#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{background:#222a2b;color:inherit;text-align:start;cursor:pointer;font:inherit;border:1px solid #3b4544;border-radius:9px;padding:0;overflow:hidden}
+button:focus-visible{outline:3px solid #ddb979}button img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+button span{display:block;padding:6px 10px;font-weight:700;color:#ead2a7}dialog{background:#101416;color:inherit;max-width:min(680px,calc(100vw - 30px));max-height:calc(100dvh - 30px);border:1px solid #52605c;padding:9px;border-radius:10px}
+dialog::backdrop{background:#000c}dialog img{display:block;width:100%;max-height:calc(100dvh - 110px);object-fit:contain}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 3px 1px}dialog button{padding:7px 12px}
+#baseline{margin-top:12px;padding:8px 12px}#choices button span{font-size:clamp(.85rem,3.3vw,1rem)}
+</style>
+</head>
+<body>
+<main>
+<h1>Alexander X</h1>
+<p id="status" role="status">Opening the haircut review…</p>
+<div id="choices"></div>
+<button id="baseline" hidden>Compare original B</button>
+</main>
+<dialog id="portrait"><img id="large" alt=""><form method="dialog"><strong id="label"></strong><button>Close</button></form></dialog>
+<script>
+(async()=>{
+  const status=document.querySelector('#status');
+  const bytes=(value)=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+  try{
+    const fragment=location.hash.slice(1);
+    if(!fragment)throw Error('Private review link required');
+    const key=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+    const response=await fetch('portraits.bin?v=1');
+    if(!response.ok)throw Error('Review data unavailable');
+    const bundle=new Uint8Array(await response.arrayBuffer());
+    const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bundle.subarray(0,12)},key,bundle.subarray(12));
+    const faces=JSON.parse(new TextDecoder().decode(clear));
+    const dialog=document.querySelector('#portrait'), large=document.querySelector('#large'), label=document.querySelector('#label'), list=document.querySelector('#choices');
+    const names={A:'Crew cut',B:'Side part',C:'Brushed back',D:'Long sweep'};
+    const original=document.querySelector('#baseline');
+    const display=(url,title)=>{
+      large.src=url;large.alt=title;label.textContent=title;dialog.showModal();
+    };
+    original.hidden=false;
+    const originalUrl=URL.createObjectURL(new Blob([bytes(faces.original)],{type:'image/webp'}));
+    original.addEventListener('click',()=>display(originalUrl,'Original B'));
+    for(const [letter,nameText] of Object.entries(names)){
+      const data=faces[letter];
+      const url=URL.createObjectURL(new Blob([bytes(data)],{type:'image/webp'}));
+      const button=document.createElement('button'), photo=document.createElement('img'), name=document.createElement('span');
+      photo.src=url;photo.alt='Alexander, option '+letter;photo.width=600;photo.height=600;
+      button.setAttribute('aria-label','Enlarge option '+letter);name.textContent=letter+' · '+nameText;
+      button.append(photo,name);list.append(button);
+      button.addEventListener('click',()=>display(url,letter+' · '+nameText));
+    }
+    status.textContent='Four platinum cuts on face B. Tap any portrait to enlarge it.';
+  }catch{status.textContent='Open the private haircut link from your chat.'}
+})();
+</script>
+</body>
+</html>
