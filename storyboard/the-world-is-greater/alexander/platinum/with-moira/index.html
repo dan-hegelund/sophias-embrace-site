@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Alexander X and Moira · Casting comparison</title>
+<style>
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#101416;color:#f3eee6}
+body{margin:0}main{width:min(100% - 24px,720px);margin:auto;padding:23px 0 28px}
+h1{margin:0;font:normal clamp(1.9rem,9vw,3.45rem)/1.06 Georgia,serif}
+p{color:#b8c0bd;margin:8px 0 18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 12px;padding:6px;background:#1a2223;border-radius:9px}
+button{min-width:0;background:#232b2c;color:inherit;text-align:start;cursor:pointer;font:inherit;border:1px solid #3b4544;border-radius:6px;padding:0;overflow:hidden}
+button:focus-visible{outline:3px solid #ddb979}button img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+button span{display:block;padding:6px 7px;font-size:clamp(.79rem,3.7vw,1rem);font-weight:700;color:#ead2a7}
+dialog{background:#101416;color:inherit;max-width:min(680px,calc(100vw - 35px));max-height:calc(100dvh - 30px);border:1px solid #52605c;padding:8px;border-radius:9px}
+dialog::backdrop{background:#000c}dialog img{display:block;width:100%;max-height:calc(100dvh - 105px);object-fit:contain}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 3px 1px}dialog button{padding:7px 11px}
+</style>
+</head>
+<body>
+<main>
+<h1>Alexander X and Moira</h1>
+<p id="status" role="status">Opening the comparison…</p>
+<div id="choices"></div>
+</main>
+<dialog id="portrait"><img id="large" alt=""><form method="dialog"><strong id="label"></strong><button>Close</button></form></dialog>
+<script>
+(async()=>{
+  const status=document.querySelector('#status');
+  const bytes=(encoded)=>Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  try{
+    const fragment=location.hash.slice(1);
+    if(!fragment)throw Error('Private review link required');
+    const key=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+    const response=await fetch('portraits.bin?v=1');
+    if(!response.ok)throw Error('Private review data unavailable');
+    const bundle=new Uint8Array(await response.arrayBuffer());
+    const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bundle.subarray(0,12)},key,bundle.subarray(12));
+    const faces=JSON.parse(new TextDecoder().decode(clear));
+    const url=(data)=>URL.createObjectURL(new Blob([bytes(data)],{type:'image/webp'}));
+    const moira=url(faces.moira);
+    const dialog=document.querySelector('#portrait'), large=document.querySelector('#large'), label=document.querySelector('#label'), list=document.querySelector('#choices');
+    const names={A:'Silver-white',B:'Ice white',C:'Pearl white',D:'Snow white'};
+    function portrait(src,title,alt){
+      const button=document.createElement('button'), photo=document.createElement('img'), name=document.createElement('span');
+      photo.src=src;photo.alt=alt;photo.width=600;photo.height=600;
+      button.type='button';button.setAttribute('aria-label','Enlarge '+title);
+      name.textContent=title;
+      button.append(photo,name);
+      button.addEventListener('click',()=>{large.src=src;large.alt=alt;label.textContent=title;dialog.showModal()});
+      return button;
+    }
+    for(const [letter,name] of Object.entries(names)){
+      const row=document.createElement('section');
+      row.className='pair';row.setAttribute('aria-label','Option '+letter+' next to Moira');
+      row.append(
+        portrait(url(faces[letter]),letter+' · '+name,'Alexander, option '+letter),
+        portrait(moira,'Moira · Canon','Moira’s approved portrait')
+      );
+      list.append(row);
+    }
+    status.textContent='Four D3 platinum shades beside the same approved Moira portrait. Tap to enlarge.';
+  }catch{status.textContent='Open the private comparison link from your chat.'}
+})();
+</script>
+</body>
+</html>
