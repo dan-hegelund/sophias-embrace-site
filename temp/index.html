@@ -250,5 +250,31 @@ document.querySelector('main').innerHTML='<p class="label">Sophia’s Embrace ·
 const player=document.querySelector('#e6-player69');player.src=media;document.querySelector('#e6-direct69').href=media;
 const play=document.querySelector('#e6-play69');play.onclick=()=>player.play().catch(()=>document.querySelector('#e6-message69').textContent='Use Open video directly below the player.');
 player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('#e6-message69').textContent='';});player.addEventListener('pause',()=>play.hidden=false);
-}}</script></body>
+}}</script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const key = location.hash.slice(1);
+  if (params.get("v") !== "e7-cut03-phone" || !/^[A-Za-z0-9_-]{32}$/.test(key)) return;
+
+  document.title = "I Wish You Knew · Episode Seven";
+  const main = document.querySelector("main");
+  main.innerHTML = '<p class="label">Sophia’s Embrace · S01E07</p><h1>I Wish You Knew</h1><video id="episode-seven" controls playsinline webkit-playsinline preload="metadata" aria-label="I Wish You Knew, full Episode Seven"></video><button type="button" id="episode-seven-play">Play video</button><p>Full episode · 5:08</p><p><a id="episode-seven-direct">Open video directly</a></p><p id="episode-seven-message" role="status"></p>';
+  const player = main.querySelector("video");
+  const button = main.querySelector("button");
+  const message = main.querySelector('[role="status"]');
+  player.src = "https://indiana-touched-particle-eastern.trycloudflare.com" + "/" + key + "/i-wish-you-knew.mp4";
+  main.querySelector("a").href = player.src;
+  button.addEventListener("click", () => {
+    player.play().catch(() => { message.textContent = "Tap Open video directly to play the episode."; });
+  });
+  player.addEventListener("playing", () => {
+    button.hidden = true;
+    message.textContent = "";
+  });
+  player.addEventListener("pause", () => { button.hidden = false; });
+  player.addEventListener("error", () => { message.textContent = "Try Open video directly below the player."; });
+})();
+</script>
+</body>
 </html>
