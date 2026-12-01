@@ -3,7 +3,7 @@
   const baseFiles = ["../review-02/part-01.bin", "../review-02/part-02.bin", "../review-02/part-03.bin", "../review-02/part-04.bin", "../review-02/part-05.bin", "../review-02/part-06.bin", "../review-02/part-07.bin", "../review-02/part-08.bin", "../review-02/part-09.bin", "../review-02/part-10.bin", "../review-02/part-11.bin", "../review-02/part-12.bin", "../review-02/part-13.bin", "../review-02/part-14.bin", "../review-02/part-15.bin", "../review-02/part-16.bin", "../review-02/part-17.bin"];
   const priorFiles = ["../review-04/art-01.bin", "../review-04/art-02.bin", "../review-04/art-03.bin", "../review-04/art-04.bin", "../review-04/art-05.bin", "../review-04/art-06.bin", "../review-04/art-07.bin", "../review-04/art-08.bin", "../review-04/art-09.bin", "../review-04/art-10.bin", "../review-04/art-11.bin"];
   const artworkFiles = ["../review-06/art-01.bin", "../review-06/art-02.bin", "../review-06/art-03.bin", "../review-06/art-04.bin", "../review-06/art-05.bin", "../review-06/art-06.bin"];
-  const castFiles = ["festival-01.bin", "festival-02.bin", "festival-03.bin", "festival-04.bin", "festival-05.bin", "festival-06.bin", "festival-07.bin"];
+  const castFiles = ["festival-01.bin?v=08b", "festival-02.bin?v=08b", "festival-03.bin?v=08b", "festival-04.bin?v=08b", "festival-05.bin?v=08b", "festival-06.bin?v=08b", "festival-07.bin?v=08b"];
   function showLocked() {
     document.querySelector('#title').textContent = 'Private storyboard';
     status.textContent = 'Open the private review link from your chat.';
