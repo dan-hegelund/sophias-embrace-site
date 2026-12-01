@@ -278,5 +278,25 @@ player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('
   player.addEventListener("error", () => { message.textContent = "Try Open video directly below the player."; });
 })();
 </script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const key = location.hash.slice(1);
+  if (params.get("v") !== "e8-three-signs-motion01" || !/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+  document.title = "Three Signs · Film review";
+  const main = document.querySelector("main");
+  main.innerHTML = '<p class="label">Sophia’s Embrace · S01E08</p><h1>Three Signs</h1><video controls playsinline webkit-playsinline preload="metadata" aria-label="Three Signs, full first cut"></video><button type="button" style="margin-top:.8rem;padding:.6rem 1rem;font:inherit">Play video</button><p>Full first cut · 4:26</p><p><a>Open video directly</a></p><p role="status"></p>';
+  const player = main.querySelector("video");
+  const button = main.querySelector("button");
+  const message = main.querySelector('[role="status"]');
+  const url = "https://beneficial-bestsellers-printer-analyses.trycloudflare.com" + "/" + key + "/three-signs.mp4";
+  player.src = url;
+  main.querySelector("a").href = url;
+  button.onclick = () => player.play().catch(() => { message.textContent = "Tap Open video directly below the player."; });
+  player.addEventListener("playing", () => { button.hidden = true; message.textContent = ""; });
+  player.addEventListener("pause", () => { button.hidden = false; });
+  player.addEventListener("error", () => { message.textContent = "Try Open video directly below the player."; });
+})();
+</script>
 </body>
 </html>
