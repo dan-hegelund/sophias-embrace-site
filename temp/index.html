@@ -285,7 +285,8 @@ player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('
   const revision = params.get("v");
   const previews = new Map([
     ["e8-three-signs-motion01", {host: "https://beneficial-bestsellers-printer-analyses.trycloudflare.com", label: "Full first cut"}],
-    ["e8-three-signs-craft02", {host: "https://merchants-instance-realtors-making.trycloudflare.com", label: "Craft and story review"}]
+    ["e8-three-signs-craft02", {host: "https://merchants-instance-realtors-making.trycloudflare.com", label: "Craft and story review"}],
+    ["e8-three-signs-celebration03", {host: "https://merchants-instance-realtors-making.trycloudflare.com", label: "Celebration review"}]
   ]);
   const preview = previews.get(revision);
   if (!preview || !/^[A-Za-z0-9_-]{43}$/.test(key)) return;
