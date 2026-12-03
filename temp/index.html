@@ -306,5 +306,22 @@ player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('
   player.addEventListener("error", () => { message.textContent = "Try Open video directly below the player."; });
 })();
 </script>
+<script>
+(() => {
+  const revision = new URLSearchParams(location.search).get("v");
+  const key = location.hash.slice(1);
+  if (revision !== "e7-commentary-d06" || !/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+  document.title = "I Wish You Knew · Creator Commentary";
+  const main = document.querySelector("main");
+  main.innerHTML = '<p class="label">Sophia’s Embrace · S01E07</p><h1>I Wish You Knew</h1><video controls playsinline webkit-playsinline preload="metadata" aria-label="I Wish You Knew, full Creator Commentary"></video><p>Creator Commentary · Draft 06 · 5:08</p><p><a>Open video directly</a></p><p role="status"></p>';
+  const player = main.querySelector("video");
+  const url = "https://fixtures-cancellation-blast-fishing.trycloudflare.com/" + key + "/i-wish-you-knew-commentary.mp4";
+  player.src = url;
+  main.querySelector("a").href = url;
+  player.addEventListener("error", () => {
+    main.querySelector('[role="status"]').textContent = "Try Open video directly below the player.";
+  });
+})();
+</script>
 </body>
 </html>
