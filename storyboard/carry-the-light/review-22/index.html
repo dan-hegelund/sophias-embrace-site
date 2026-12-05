@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carry the Light · Storyboard 22</title>
+<p id="loading">Opening the private storyboard…</p>
+<script>
+(async()=>{
+  try {
+    const response=await fetch('../review-21/?build=a668e12a785e');
+    if(!response.ok) throw Error('The storyboard base is unavailable.');
+    const base=await response.text();
+    const needle='    if (!media[plan.audioSrc]';
+    if(!base.includes(needle)) throw Error('The storyboard format changed.');
+    const delta="    const vocal=readAssets(await readBundle(['./vocal-1.bin','./vocal-2.bin','./vocal-3.bin']));\n    const vocalShots=new Map(vocal.shots.map(shot=>[shot.id,shot]));\n    plan.shots=plan.shots.map(shot=>vocalShots.get(shot.id)||shot);\n    Object.assign(plan,vocal.info);\n";
+    const jumps='<button type="button" data-jump="CC-33">Train approach</button><button type="button" data-jump="CC-35">Imperium soloists</button><button type="button" data-jump="CC-62">Great Britain soloists</button>';
+    const updated=base.replaceAll('Storyboard 21','Storyboard 22').replace(needle,delta+needle).replace('class="review-jumps">','class="review-jumps">'+jumps);
+    document.open();
+    document.write(updated);
+    document.close();
+  } catch(error) {
+    document.getElementById('loading').textContent=error.message;
+  }
+})();
+</script>
