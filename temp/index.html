@@ -323,5 +323,19 @@ player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('
   });
 })();
 </script>
+<script>
+(() => {
+  const revision = new URLSearchParams(location.search).get('v');
+  const key = location.hash.slice(1);
+  if (revision !== 'nine-days-opening04' || !/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+  document.title = 'Nine Days · Revised opening';
+  const main = document.querySelector('main');
+  main.innerHTML = '<p class="label">Sophia’s Embrace · S01E09</p><h1>Nine Days</h1><video controls playsinline webkit-playsinline preload="metadata" aria-label="Nine Days revised opening"></video><p>Revised opening · 0:31</p><p><a>Open video directly</a></p>';
+  const player = main.querySelector('video');
+  const url = 'https://success-gene-finished-ethical.trycloudflare.com/' + key + '/nine-days-opening.mp4';
+  player.src = url;
+  main.querySelector('a').href = url;
+})();
+</script>
 </body>
 </html>
