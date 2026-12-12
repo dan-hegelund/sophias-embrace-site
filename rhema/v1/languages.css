@@ -1,0 +1,104 @@
+/* One language switcher in the site header and a compact one beside the player. */
+.locale-picker{display:flex;align-items:center;flex:none;gap:2px;white-space:nowrap}
+.locale-picker a,#watch .locale-picker a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 7px;min-height:42px;min-width:36px;color:#e4e8ee;text-decoration:none;font:500 14px/1.35 system-ui,sans-serif;border-bottom:2px solid transparent}
+.locale-picker a:is(:hover,[aria-current]),#watch .locale-picker a:is(:hover,[aria-current]){border-color:#efc67f;color:#ffe0a5}
+.locale-picker a:focus-visible{outline:2px solid #ffe0a5;outline-offset:1px}
+.locale-picker a svg,#watch .locale-picker a svg{display:block;width:23px;height:auto;aspect-ratio:1.5;border-radius:2px;box-shadow:0 0 0 1px #fff3,0 2px 6px #0005}
+.locale-picker a span{display:none}
+#app header nav{position:static;transform:none;gap:clamp(14px,2.1vw,38px)}
+#app header{gap:14px}
+#app .controls{gap:4px}
+#app .locale-picker{border-left:1px solid #f4d39740;padding-left:12px}
+#watch .locale-picker{margin-left:auto;margin-right:1.8vw}
+@media(min-width:1440px){#app header .locale-picker span,.art-nav .locale-picker span,.guide-nav .locale-picker span{display:inline}}
+@media(max-width:1170px){#audioName{display:none}#app header nav{gap:1.8vw}#app header{gap:7px}#app .controls{gap:1px}}
+@media(max-width:940px){
+ :root{--nav:99px}
+ #app header{align-items:flex-start;padding-top:5px}
+ #app header nav{position:absolute;bottom:0;left:0;width:calc(100% - 101px);gap:clamp(14px,4vw,32px);justify-content:flex-start}
+ #app header .controls{position:absolute;bottom:0;right:0}
+ #app header .locale-picker{border:0;padding:0}
+ .guide-nav,.art-nav{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 5%}
+ .guide-nav nav,.art-nav nav{order:3;width:100%;gap:10px 20px;line-height:1.5}
+ .guide-nav>a,.art-brand{font-size:16px}
+ .art-brand span{font-size:12px}
+}
+@media(max-width:740px){
+ #watch .screen-heading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 5px}
+ #watch .screen-heading>div:first-child{grid-area:1/1/2/3}
+ #watch .screen-heading .locale-picker{margin:3px 0 0 -5px}
+ #watch .screen-heading>a{margin-left:auto}
+}
+@media(max-width:540px){
+ #app header nav{gap:0;justify-content:space-between;width:calc(100% - 92px);font-size:14px}
+ #app header #brand{gap:4px;font-size:clamp(18px,5.4vw,25px);white-space:nowrap}
+ #app header .locale-picker a,.guide-nav .locale-picker a,.art-nav .locale-picker a{padding:0;min-width:clamp(31px,9.2vw,41px)}
+ .locale-picker a svg{width:21px}
+ #app .controls{gap:0}
+ .guide-nav>a,.art-brand{font:17px Georgia,serif;letter-spacing:0}
+ .art-brand{font-size:14px}
+}
+@media(max-width:365px){
+ #app #brand svg{display:none}
+ #app header nav{font-size:12px;width:calc(100% - 80px)}
+ #app .controls button{min-width:36px;width:36px}
+ .guide-nav,.art-nav{padding-inline:3%;gap:6px}
+}
+/* Script-appropriate type and line lengths, including native fallback fonts. */
+html:lang(ja){--story:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--reading:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+html:lang(ru){--story:Georgia,"Times New Roman",serif;--reading:system-ui,sans-serif}
+html:lang(hi){--story:"Kohinoor Devanagari","Noto Serif Devanagari","Nirmala UI",serif;--reading:"Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif}
+html:not(:lang(en)) body{font-family:var(--reading);overflow-wrap:anywhere}
+html:not(:lang(en)) :is(.lens .name,h1,h2,h3,.art-caption p,#library h2,#library h3){font-family:var(--story);font-weight:400;line-height:1.22;letter-spacing:0}
+html:not(:lang(en)) :is(#deckname,.eyebrow,.series,.reels small,.guide-kicker,.guide-portals small,#film-number,.guide-place-index small,.guide-place-index a,.guide-portals strong){font-family:var(--reading);line-height:1.45;letter-spacing:.025em}
+html:not(:lang(en)) #content .intro h1{font-size:clamp(40px,4.65vw,92px)}
+html:not(:lang(en)) .lens .name{font-size:clamp(18px,1.7vw,34px)}
+html:not(:lang(en)) #content .eyebrow{letter-spacing:.11em;font-size:13px}
+html:lang(hi) :is(#content .eyebrow,.eyebrow,#film-number,#deckname,.reels small){letter-spacing:0;font-size:15px}
+html:lang(hi) :is(.guide-lede,.guide-person p,#pane p,.guide-entry p,#content p){line-height:1.65}
+html:not(:lang(en)) #watch .screen-heading h2{font-size:clamp(28px,3.55vw,63px)}
+html:not(:lang(en)) #cinema #film-title{font-size:clamp(24px,2.5vw,46px)}
+html:not(:lang(en)) .reels button{line-height:1.45}
+html:not(:lang(en)) .guide-portals strong{font-size:clamp(16px,1.95vw,36px);line-height:1.24}
+html:not(:lang(en)) .guide-person>div{min-width:0}
+html:not(:lang(en)) .guide-person h3{font-size:clamp(22px,2.1vw,38px)}
+html:not(:lang(en)) :is(.guide-intro h1,.guide-landscape h2,.guide-people h2,.art-heading h1,.art-piece h2){font-size:clamp(32px,5.25vw,95px);line-height:1.22}
+html:lang(ru) .guide-landscape h2{font-size:min(8.5vw,80px)}
+html:not(:lang(en)) #panel :is(.row,.links){font-size:15px;gap:4px 15px}
+html:not(:lang(en)) #panel h2{font-size:clamp(29px,4vw,52px)}
+@media(max-width:940px){
+ html:not(:lang(en)) .guide-portals{grid-template-columns:1fr}
+ html:not(:lang(en)) .guide-portals a{aspect-ratio:2.2;min-height:180px}
+ html:not(:lang(en)) .guide-portals strong{font-size:clamp(19px,4.65vw,31px)}
+ html:not(:lang(en)) .guide-cast{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ html:not(:lang(en)) #content .intro h1{font-size:clamp(29px,8.1vw,48px)}
+ html:lang(ru) #content .intro h1{font-size:clamp(25px,8vw,46px)}
+ html:not(:lang(en)) .lens .name{font-size:clamp(15px,4vw,22px)}
+ html:not(:lang(en)) #content .actions{flex-wrap:nowrap;gap:8px}
+ html:not(:lang(en)) #content :is(.primary,.secondary){font-size:clamp(13px,3.6vw,16px);padding:4px 12px;min-height:46px;line-height:1.32;gap:6px;white-space:normal}
+ html:not(:lang(en)) #content .strip{gap:4px 14px}
+ html:not(:lang(en)) #content .invitation{margin-inline:auto}
+ html:not(:lang(en)) #app footer{font-size:13px}
+ html:not(:lang(en)) #content .eyebrow{letter-spacing:.035em}
+ html:not(:lang(en)) #watch .editions{gap:4px;justify-content:space-between}
+ html:not(:lang(en)) #watch .editions button{font-size:clamp(11px,3.28vw,15px)}
+ html:lang(hi) #watch .editions button{font-size:16px}
+ html:not(:lang(en)) #watch .categories{gap:20px}
+ html:not(:lang(en)) #watch .categories button{font-size:15px}
+ html:not(:lang(en)) .guide-person{grid-template-columns:1fr}
+ html:not(:lang(en)) .guide-person img{max-height:480px;object-position:50% 24%}
+}
+/* Constrain the art to its grid cell even when a phone is narrower than
+   the minimum card height times the image ratio. */
+.guide-portals a{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:940px){
+ .guide-portals{grid-template-columns:minmax(0,1fr)}
+ .guide-portals a,html:not(:lang(en)) .guide-portals a{aspect-ratio:auto;height:clamp(180px,43vw,335px)}
+ .guide-place-index{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ .guide-portals a>span{padding-inline:14px}
+ html:not(:lang(en)) .guide-portals strong{font-size:17px}
+}

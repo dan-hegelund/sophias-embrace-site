@@ -40,7 +40,7 @@ function arrange(){
   let locs=mobile?[[17,42,1],[21,62,.77],[83,42,1],[79,62,.77]]:[[13.3,44,1],[32,54,.78],[86.7,44,1],[68,54,.78]];
   rings=locs.map(([x,y,scale],i)=>portal(i,x,y,scale*(mobile?Math.min(w*.242,h*.13):d),{cls:'reflected'})).join('')
  }
- stage.innerHTML=rings;lenses.bind(stage,moving&&!modal.open&&!app.classList.contains('inFilm'))
+ stage.innerHTML=rings;window.SE?.apply(stage);lenses.bind(stage,moving&&!modal.open&&!app.classList.contains('inFilm'))
 }
 function still(k){
  photo.innerHTML='<img src="rhema/v1/assets/'+k+'.jpg" alt="">';
@@ -53,7 +53,7 @@ function compose(){
  arrange();syncSound()
 }
 function home(k=mode){
- clearTimeout(timeout);cycle++;busy=false;cut++;realm=-1;mode=k;sel=k===2?3:0;still(sets[mode]);compose();
+ clearTimeout(timeout);cycle++;busy=false;cut++;realm=-1;window.SE?.place(-1);mode=k;sel=k===2?3:0;still(sets[mode]);compose();
  if(!hasPlayed&&moving&&mode===0){
   hasPlayed=true;photo.innerHTML=media('deck').replace("deck.jpg","arrival.jpg");
   const v=photo.firstElementChild;v.muted=true;v.play().catch(()=>{if(photo.firstElementChild===v)still('deck')})
@@ -64,7 +64,7 @@ function playScene(toGem=false){
  const dest=toGem?3:-1,key=toGem?'glass':sets[mode],id=++cut;
  if(app.classList.contains('inFilm')){const done=photo.querySelector('video')?.onended; if(done)done();else home(mode);return}
  if(!moving&&toGem)return enter(3);
- app.classList.add('inFilm');lenses.stop();$('sceneAction').textContent='Skip scene →';
+ app.classList.add('inFilm');lenses.stop();$('sceneAction').textContent=window.SE?.t('Skip scene →')||'Skip scene →';
  photo.innerHTML=media(key);
  const v=photo.firstElementChild;v.muted=true;
  const finish=()=>{if(cut!==id)return;cut++;if(dest===3){app.classList.remove('inFilm');enter(3)}else{still(sets[mode]);compose()}};
@@ -85,7 +85,7 @@ function enter(i,from){
  const anim=portal.animate([{clipPath:masking(x,y,radius),filter:'brightness(1.4)'},{clipPath:masking(app.clientWidth/2,app.clientHeight/2,amount*.55),filter:'brightness(1)'}],{duration:moving?990:1,easing:'cubic-bezier(.55,0,.16,1)',fill:'forwards'});
  anim.finished.then(()=>{
   if(cycle!==id){portal.remove();return}
-  realm=i;busy=false;lenses.bind(document.createElement('div'),false);stage.replaceChildren();photo.replaceChildren(v);portal.remove();
+  realm=i;window.SE?.place(i);busy=false;lenses.bind(document.createElement('div'),false);stage.replaceChildren();photo.replaceChildren(v);portal.remove();
   app.classList.remove('travel');app.classList.add('world');
   const who=['Rhegos','Alexey','Sophia','Mr. Tang'][i];
   content.innerHTML=backBtn()+'<div class="placeCopy">'+title(w[1],w[0])+'<p>'+w[4]+'</p>'+actions(openBtn('Meet '+who,'person','primary'),openBtn('Local lore','lore','secondary'))+'<div class="strip">'+openBtn('Watch','story')+openBtn('Listen','music')+openBtn(i===3?'Other places':i===0?'The dragon':'View art',i===3?'guide':i===0?'dragon':'painting')+'</div></div>';
@@ -98,7 +98,8 @@ function syncSound(){
  $('sound').setAttribute('aria-label',music.paused?'Play soundtrack':'Pause soundtrack');
  $('motion').textContent=moving?'Ⅱ':'▷';
  $('motion').title=moving?'Pause motion':'Resume motion';$('motion').setAttribute('aria-label',$('motion').title);
- document.querySelectorAll('[data-music]').forEach(b=>b.innerHTML=(!music.paused&&+b.dataset.music===activeTrack?'Ⅱ Pause':'▶ Listen'))
+ document.querySelectorAll('[data-music]').forEach(b=>b.innerHTML=(!music.paused&&+b.dataset.music===activeTrack?'Ⅱ Pause':'▶ Listen'));
+ for (const el of [content,app.querySelector('header'),app.querySelector('footer'),modal])window.SE?.apply(el)
 }
 function hear(i){
  const idx=Math.min(i,2);
@@ -114,10 +115,11 @@ function sheet(type,i=realm<0?(mode<2?0:sel):realm){
  let lead='',heading='',body='',mediaBlock='',links='',more='';
  const row=(s)=>'<div class="row">'+s+'</div>';
  const songRow=j=>row('<span>'+worlds[j][7]+'</span>'+btn('Listen','music',j)+btn('Visit '+worlds[j][0],'visit',j));
- const entry=n=>link('▶ '+films[n][0],yt+films[n][1])+link('Subtitled',yt+films[n][2])+link('Commentary',yt+films[n][3]);
+ const primary=window.SE?.preferred?2:1;
+ const entry=n=>link('▶ '+films[n][0],yt+films[n][primary])+link(primary===2?'Original':'Subtitled',yt+films[n][3-primary])+(films[n][3]?link('Commentary',yt+films[n][3]):'');
  switch(type){
  case 'guide':heading='Choose a path';lead='The observation deck';body='Rhegos sees the lives below through glass spheres. Travel to a place, meet someone, or discover a story.';
- more=worlds.map((a,k)=>row('<img class="mini" alt="" src="rhema/v1/assets/'+a[2]+'.jpg">'+choice(k)+openBtn(a[3],'person:'+k)+openBtn('Lore','lore:'+k))).join('');links=link('World guide',base+'world/')+link('Meet Rhegos · Episode 7',yt+films[6][1]);break;
+ more=worlds.map((a,k)=>row('<img class="mini" alt="" src="rhema/v1/assets/'+a[2]+'.jpg">'+choice(k)+openBtn(a[3],'person:'+k)+openBtn('Lore','lore:'+k))).join('');links=link('World guide',base+'world/')+link('Meet Rhegos · Episode 7',yt+films[6][primary]);break;
  case 'art':lead='The gallery';heading='Fine art';more='<div class="gallery">'+[1,2].map(k=>openBtn(pic('art'+k+'.jpg')+worlds[k][8],'painting:'+k)).join('')+'</div>';links=link('The Eclipse',base+'art/#the-eclipse')+link('You were always loved',base+'art/#always-loved')+link('Full gallery',base+'art/');break;
  case 'music':lead='Original music';heading='Listen as you explore';body='Close this panel to keep listening. Each selection plays for 22 seconds.';more=[0,1,2].map(songRow).join('');links=link('Sophia’s Embrace on Spotify','https://open.spotify.com/artist/7qrsdbpyh0qtLHlfTKz4ru');break;
  case 'painting':lead=w[0]+' · Fine art';heading=w[8];mediaBlock=pic(i<3?'art'+i+'.jpg':'gem.jpg');links=visit+meet+story+listen;break;
@@ -136,7 +138,7 @@ modal.onclose=()=>{$('pane').replaceChildren();checkVisibility()};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b){if(e.target===modal)modal.close();return}
  const d=b.dataset;
- if(b.tagName==='A'){if(modal.open)modal.close();if(!b.hash||b.origin!==location.origin)music.pause();if(b.hash==='#main')home();return}
+ if(b.tagName==='A'){if(b.hreflang)return;if(modal.open)modal.close();if(!b.hash||b.origin!==location.origin)music.pause();if(b.hash==='#main')home();return}
  if(b.id==='x')modal.close();
  else if(b.id==='sound'){if(music.paused)hear(realm>=0?realm:mode<2?2:sel);else music.pause()}
  else if(b.id==='motion'){
@@ -157,6 +159,8 @@ document.addEventListener('keydown',e=>{
 });
 let debounce;addEventListener('resize',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{if(realm<0&&!busy)arrange()},90)});
 home();
+const initialPlace=location.hash.match(/^#place-([0-3])$/);
+if(initialPlace)enter(+initialPlace[1]);
 function checkVisibility(){
  const visible=!document.hidden&&app.getBoundingClientRect().bottom>0&&!modal.open;
  const v=photo.querySelector('video');
