@@ -24,7 +24,7 @@ const openBtn=(text,type,cls='')=>btn(text,'open',type,cls);
 const label=(s)=>'<div class="eyebrow">'+s+'</div>';
 const title=(over,s)=>'<div class="intro">'+label(over)+'<h1>'+s+'</h1></div>';
 const actions=(a,b='')=>'<div class="actions">'+a+b+'</div>';
-const startBtn=()=>link(svg('play')+'Watch Episode 1',yt+films[0][1],'primary');
+const startBtn=()=>'<a class="primary" href="#watch-e1">'+svg('play')+'Watch Episode 1</a>';
 const backBtn=()=>btn(svg('back')+'Back to Rhema','go','home','backDeck');
 const media=(k,loop=false)=>'<video muted playsinline '+(loop?'loop ':'')+'poster="rhema/v1/assets/'+k+'.jpg" src="rhema/v1/assets/'+k+'.mp4" preload="none" aria-hidden="true"></video>';
 function portal(i,x,y,d,opts={}){

@@ -1,0 +1,60 @@
+#watch [hidden]{display:none!important}
+#watch{scroll-margin-top:clamp(16px,3vw,48px)}
+.screen-heading,.caption,.details,.stepper,.categories,.editions{display:flex;align-items:center;justify-content:space-between}
+#watch .screen-heading h2{margin:8px 0 0;font-size:clamp(40px,4.2vw,72px)}
+.screen-heading{margin-bottom:clamp(18px,2vw,34px);gap:12px}
+.screen-heading a,.details a{font-size:14px;color:var(--gold);white-space:nowrap}
+.screen-heading a:hover,.details a:hover{color:white}
+#cinema{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(302px,1fr);gap:clamp(22px,3.2vw,52px);align-items:start}
+.projection{position:relative;aspect-ratio:16/9;background:#02050b url(assets/deck.jpg) center/cover;box-shadow:0 10px 48px #0006,0 0 0 1px #f4d39742;overflow:hidden;border-radius:5px}
+.projection iframe{display:block;width:100%;height:100%;border:0;position:absolute;inset:0}
+.caption{gap:10px;margin-top:23px}
+#cinema #film-title{margin:5px 0 0;font-size:clamp(32px,3.2vw,54px);text-wrap:balance}
+.stepper{gap:9px}
+.stepper button{border:1px solid #f4d39765;border-radius:50%;width:44px;color:var(--gold)}
+.stepper button:disabled{opacity:.3}
+.stepper button:enabled:hover,.stepper button:focus-visible{background:#f4d39725}
+.editions,.categories{justify-content:flex-start;gap:clamp(14px,2vw,38px);border-bottom:1px solid #f4d3973d}
+.editions{margin-top:15px}
+.editions button,.categories button{border-bottom:2px solid transparent;color:#c2cddd;font-size:clamp(14px,1.13vw,18px);min-height:49px}
+.categories button{font-size:17px}
+.categories span{font-size:12px;font-variant-numeric:tabular-nums}
+#cinema button[aria-pressed=true],#cinema button:not(:disabled):hover{color:var(--gold);border-bottom-color:currentColor}
+.details{line-height:1.4;font-size:14px;color:#b7c5d6;gap:12px}
+.shelf{min-height:0;align-self:stretch;display:flex;flex-direction:column}
+.reels{flex:1 1 0;height:0;overflow-y:auto;scrollbar-color:#b49968 #ffffff08;scrollbar-width:thin;scroll-padding:6px;padding:6px 10px 6px 0}
+#cinema .reels button{width:100%;justify-content:flex-start;gap:clamp(10px,1.1vw,18px);text-align:left;padding:12px 9px 12px 12px;border-bottom:1px solid #f4d39724;position:relative;line-height:1.24;font-size:clamp(15px,1.14vw,19px)}
+#cinema .reels button[aria-current],#cinema .reels button:hover{background:linear-gradient(100deg,#eec78821,#d5ac7305);border-bottom-color:#f4d39733}
+.reels button[aria-current]:before{content:"";position:absolute;left:0;width:2px;top:12px;bottom:12px;background:var(--gold)}
+#cinema .reels button:focus-visible{outline-offset:-2px}
+#cinema .reels img{width:36%;flex:none;aspect-ratio:16/9;display:block;object-position:center;margin:0;background:#142334;border-radius:3px}
+.reels small{display:flex;align-items:center;gap:6px;font-size:10px;margin-bottom:6px;letter-spacing:.14em;color:#aec0d2}
+.reels [aria-current] small,.reels [aria-current] span{color:var(--gold)}
+.reels [aria-current] small:before{content:"";border:5px solid transparent;border-left:7px solid currentColor;border-right:none}
+@media(max-width:920px){
+ #cinema{grid-template-columns:100%;gap:18px}
+ .reels{flex:none;height:auto;max-height:min(55svh,515px);padding-right:6px}
+ #cinema .reels img{width:clamp(95px,30%,166px)}
+ #cinema .reels button{font-size:17px;gap:16px}
+ .details{font-size:13px}
+ .categories{gap:28px}
+ .caption{margin-top:16px}
+ .editions{margin-top:8px}
+}
+@media(max-width:540px){
+ #library{padding-inline:4vw}
+ .screen-heading .series{font-size:10px;letter-spacing:.13em}
+ .screen-heading a{gap:4px;font-size:12px}
+ .screen-heading a svg{width:16px}
+ .screen-heading{align-items:flex-end}
+ #cinema #film-title{font-size:clamp(27px,7.9vw,36px)}
+ .stepper{gap:5px}
+ .stepper button{width:40px;min-height:40px}
+ .stepper svg{width:18px}
+ .editions{gap:0;justify-content:space-between}
+ .editions button{font-size:clamp(12px,3.7vw,16px)}
+ .details{padding-top:3px;font-size:12px}
+ .details a{font-size:13px}
+ #cinema .reels button{padding:10px 8px 10px 10px;gap:12px;font-size:15px}
+}
+@media(max-width:380px){.screen-heading .series{letter-spacing:.04em}.screen-heading a svg{display:none}.screen-heading{gap:4px}}
