@@ -9,7 +9,7 @@ const lenses=(()=>{
   gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec2 pt;varying vec2 v;void main(){v=pt;gl_Position=vec4(pt,0.,1.);}'));
   gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`
    precision highp float;
-   varying vec2 v;uniform sampler2D film;uniform vec2 tilt;uniform vec3 L;
+   varying vec2 v;uniform sampler2D film;uniform vec2 tilt;uniform vec3 L;uniform float harbor;
    void main(){
     float r=length(v);
     if(r>1.){gl_FragColor=vec4(0.);return;}
@@ -19,6 +19,7 @@ const lenses=(()=>{
     vec3 ray=reflect(I,N);
     vec2 u=(v-ref.xy*0.94)*.302+tilt*.044;
     vec2 st=vec2(.5)+u*vec2(.68,-.93);
+    if(harbor>.5){st.y=.306+u.y*(-.63);st.x=.5+u.x*.57;}
     vec3 c=texture2D(film,st).rgb;
     float F=.035+.965*pow(1.-N.z,3.);
     vec3 env=mix(vec3(.05,.12,.21),vec3(.74,.87,.99),smoothstep(-.34,.9,ray.y));
@@ -46,6 +47,7 @@ const lenses=(()=>{
    if(canvas.width!==ctx.canvas.width){canvas.width=canvas.height=ctx.canvas.width;gl.viewport(0,0,canvas.width,canvas.height)}
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
    const x=animate.x*.3+Math.sin(time*.00045+obj.id)*.13,y=animate.y*.28;
+   gl.uniform1f(gl.getUniformLocation(prog,'harbor'),vid.getAttribute('src').endsWith('/iona.mp4')?1:0);
    gl.uniform2f(uv,x+(vid.getAttribute("src").includes("gem.mp4")?1.45:0),y);gl.uniform3f(light,...unit([-.54+x*.42,.83-y*.21,.27]));
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);ctx.drawImage(canvas,0,0);
   }catch(e){obj.blocked=true;ctx.canvas.hidden=true}
