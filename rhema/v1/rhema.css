@@ -200,12 +200,13 @@ html,body{overflow-x:clip}
 .watch-tutorial-list li{border-bottom:1px solid #dfbe852e}
 #library>section:not(#watch){padding-top:clamp(68px,9vw,140px)}
 .people,.paintings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5vw;margin:38px 0 20px}
-.people button,.paintings button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;font:clamp(30px,2.7vw,54px)/1 Display;gap:12px}
+.paintings a{color:inherit;text-decoration:none}
+.people button,.paintings button,.paintings a{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;font:clamp(30px,2.7vw,54px)/1 Display;gap:12px}
 .people button{font:15px Room;color:var(--gold)}
 .people button span{font:clamp(32px,3vw,54px)/1 Display;color:var(--ivory)}
 #library button:hover span{color:var(--gold)}
 #library img{width:100%;object-fit:cover;aspect-ratio:4/5;object-position:50% 32%;margin-bottom:7px;transition:filter .3s}
-#library button:hover img{filter:brightness(1.13)}
+#library button:hover img,#library .paintings a:hover img{filter:brightness(1.13)}
 .paintings{grid-template-columns:1fr 1fr}
 #library .paintings img{aspect-ratio:16/9}
 #library .credits{align-items:center;padding-top:28px;border-top:1px solid #dfbe854f;margin-top:64px}
