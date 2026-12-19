@@ -338,25 +338,9 @@ player.addEventListener('playing',()=>{play.hidden=true;document.querySelector('
 })();
 </script>
 <script>
-(() => {
-  if (new URLSearchParams(location.search).get('v') !== 'walk21-a5481f9e') return;
-  const key = location.hash.slice(1);
-  document.title = 'Walk 21 · Sophia’s Embrace';
-  const main = document.querySelector('main');
-  main.innerHTML = '<p class="label">Sophia’s Embrace · Private review</p><h1>Walk 21</h1>';
-  if (!/^[A-Za-z0-9_-]{43}$/.test(key)) {
-    main.insertAdjacentHTML('beforeend','<p>Open the complete review link from your chat.</p>');
-    return;
-  }
-  const base = 'https://quantities-wishlist-sensors-urw.trycloudflare.com/' + key + '/walk21';
-  main.insertAdjacentHTML('beforeend','<video controls playsinline webkit-playsinline preload="auto" aria-label="Walk 21 cast sign-off"></video><p><button type="button" style="padding:.6rem 1.4rem;border:0;border-radius:2rem;color:#101313;background:#e1c692;font:inherit;font-weight:600">Play</button> <span class="label" style="margin-left:.6em">1080p · 5 seconds</span></p><p><a href="'+base+'-full.mp4">Full resolution (1440p)</a> · 50 MB</p><p><a href="'+base+'.mp4">Open 1080p directly</a> · 11 MB</p>');
-  const movie=main.querySelector('video'), button=main.querySelector('button');
-  movie.src=base+'.mp4';
-  button.onclick=()=>movie.paused?movie.play().catch(()=>button.textContent='Try again'):movie.pause();
-  movie.onplaying=()=>button.textContent='Pause';
-  movie.onpause=()=>button.textContent=movie.ended?'Replay':'Play';
-  movie.onended=()=>button.textContent='Replay';
-})();
+if (new URLSearchParams(location.search).get('v') === 'walk21-a5481f9e') {
+  location.replace('https://sophia-production-review.dhegelund.chatgpt.site/walk21/');
+}
 </script>
 </body>
 </html>
